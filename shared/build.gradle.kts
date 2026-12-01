@@ -29,6 +29,9 @@ kotlin {
     ).forEach {
         it.binaries.framework {
             baseName = "shared"
+            // Let Xcode link the final binary; Kotlin 1.8's dynamic linker flags
+            // are no longer supported by recent Apple linkers.
+            isStatic = true
         }
     }
 
