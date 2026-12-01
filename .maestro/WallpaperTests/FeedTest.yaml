@@ -1,0 +1,17 @@
+appId: com.mdgroup.nasawallpapers
+name: "Shared - Local wallpaper feed"
+tags: [smoke, wallpapers]
+---
+- runFlow: ../CommonFlows/LaunchClean.yaml
+- assertVisible: Wallpapers
+- assertVisible: Calendar
+- assertVisible: Bookmarks
+- assertVisible: Settings
+- assertVisible:
+    id: "wallpaper-card-.*"
+    index: 3
+- takeScreenshot: feed
+- scroll
+- assertVisible:
+    id: "wallpaper-card-.*"
+    index: 0

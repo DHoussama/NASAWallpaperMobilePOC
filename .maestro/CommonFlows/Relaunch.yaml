@@ -1,0 +1,10 @@
+appId: com.mdgroup.nasawallpapers
+---
+# Preserve database state but reset native navigation on both platforms.
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "wallpaper-card-.*"
+      index: 0
+    timeout: 15000

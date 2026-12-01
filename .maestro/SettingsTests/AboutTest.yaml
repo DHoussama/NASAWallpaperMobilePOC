@@ -1,0 +1,13 @@
+appId: com.mdgroup.nasawallpapers
+name: "Shared - Settings and About"
+tags: [smoke, settings]
+---
+- runFlow: ../CommonFlows/LaunchClean.yaml
+- tapOn: Settings
+- tapOn: "About( app)?"
+- assertVisible: ".*NASA Wallpapers.*"
+- scrollUntilVisible:
+    element: Licenses
+    direction: DOWN
+    timeout: 15000
+- takeScreenshot: about

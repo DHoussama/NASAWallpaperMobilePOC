@@ -1,0 +1,15 @@
+appId: com.mdgroup.nasawallpapers
+name: "Shared - Wallpaper details"
+tags: [smoke, wallpapers]
+---
+- runFlow: ../CommonFlows/LaunchClean.yaml
+- runFlow: ../CommonFlows/OpenFirstWallpaper.yaml
+- assertVisible: "Emerald Orbit|Violet World|Blue Horizon|Amber Planet"
+- assertVisible:
+    id: bookmark-add
+- scrollUntilVisible:
+    element:
+      text: ".*bundled mock wallpaper.*"
+    direction: DOWN
+    timeout: 15000
+- takeScreenshot: details

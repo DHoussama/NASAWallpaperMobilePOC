@@ -1,0 +1,12 @@
+appId: com.mdgroup.nasawallpapers
+---
+- tapOn:
+    id: "wallpaper-card-.*"
+    index: 0
+- assertVisible:
+    id: wallpaper-title
+- assertVisible:
+    id: wallpaper-date
+- copyTextFrom:
+    id: wallpaper-date
+- evalScript: ${output.wallpaperDate = maestro.copiedText}

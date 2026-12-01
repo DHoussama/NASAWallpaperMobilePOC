@@ -15,6 +15,9 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import coil.ImageLoader
 import coil.compose.AsyncImage
 import coil.compose.rememberImagePainter
@@ -23,6 +26,7 @@ import com.mdgroup.nasawallpapers.core.utils.nullIfEmpty
 import com.mdgroup.nasawallpapers.domain.models.WallpaperModel
 import org.koin.androidx.compose.inject
 
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 fun WallpaperDetailsView(
     context: Context,
@@ -38,6 +42,7 @@ fun WallpaperDetailsView(
 
     LazyColumn(
         modifier = Modifier
+            .semantics { testTagsAsResourceId = true }
             .fillMaxHeight()
             .padding(bottom = 56.dp),
         horizontalAlignment = Alignment.Start
@@ -71,6 +76,7 @@ fun WallpaperDetailsView(
                     text = it,
                     style = MaterialTheme.typography.h4,
                     modifier = Modifier
+                        .testTag("wallpaper-title")
                         .padding(top = 28.dp)
                         .padding(horizontal = 16.dp),
                 )
@@ -82,6 +88,7 @@ fun WallpaperDetailsView(
                 text = wallpaper.date,
                 style = MaterialTheme.typography.body2,
                 modifier = Modifier
+                    .testTag("wallpaper-date")
                     .padding(top = 8.dp)
                     .padding(horizontal = 16.dp),
             )
@@ -93,7 +100,10 @@ fun WallpaperDetailsView(
                 .padding(horizontal = 16.dp)
                 .height(32.dp)
             ) {
-                IconButton(onClick = onClickSave) {
+                IconButton(
+                    onClick = onClickSave,
+                    modifier = Modifier.testTag(if (isSaved) "bookmark-remove" else "bookmark-add")
+                ) {
                     Icon(
                         painterResource(id = if (isSaved) R.drawable.ic_bookmark_fill else R.drawable.ic_bookmark),
                         contentDescription = stringResource(id = R.string.save_content_description),

@@ -31,6 +31,7 @@ struct BookmarksScreen: View {
                         NavigationLink(destination: WallpaperScreen(item: viewModel.wallpapers[index])) {
                             WallpaperItem(item: viewModel.wallpapers[index])
                         }
+                        .accessibilityIdentifier("wallpaper-card-\(viewModel.wallpapers[index].date)")
                     }
                 }
             }

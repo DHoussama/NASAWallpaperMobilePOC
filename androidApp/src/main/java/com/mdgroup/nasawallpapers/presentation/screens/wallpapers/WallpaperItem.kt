@@ -16,19 +16,25 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import coil.ImageLoader
 import coil.compose.AsyncImage
 import coil.compose.rememberImagePainter
 import com.mdgroup.nasawallpapers.domain.models.WallpaperModel
 import org.koin.androidx.compose.inject
 
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 internal fun WallpaperItem(modifier: Modifier = Modifier, wallpaper: WallpaperModel) {
 
     val imageLoader: ImageLoader by inject()
 
     Card(
-        modifier = modifier.height(250.dp),
+        modifier = modifier.height(250.dp)
+            .semantics { testTagsAsResourceId = true }
+            .testTag("wallpaper-card-${wallpaper.date}"),
         shape = MaterialTheme.shapes.medium,
         elevation = 4.dp
     ) {

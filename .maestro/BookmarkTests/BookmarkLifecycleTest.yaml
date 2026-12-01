@@ -1,0 +1,30 @@
+appId: com.mdgroup.nasawallpapers
+name: "Shared - Bookmark save, persistence and removal"
+tags: [regression, bookmarks]
+---
+- runFlow: ../CommonFlows/LaunchClean.yaml
+- runFlow: ../CommonFlows/OpenFirstWallpaper.yaml
+- tapOn:
+    id: bookmark-add
+- extendedWaitUntil:
+    visible:
+      id: bookmark-remove
+    timeout: 15000
+- runFlow: ../CommonFlows/Relaunch.yaml
+- tapOn: Bookmarks
+- assertVisible:
+    id: ${'wallpaper-card-' + output.wallpaperDate}
+- takeScreenshot: saved-bookmark
+- tapOn:
+    id: ${'wallpaper-card-' + output.wallpaperDate}
+- assertVisible:
+    id: bookmark-remove
+- tapOn:
+    id: bookmark-remove
+- assertVisible:
+    id: bookmark-add
+- runFlow: ../CommonFlows/Relaunch.yaml
+- tapOn: Bookmarks
+- assertNotVisible:
+    id: "wallpaper-card-.*"
+- takeScreenshot: bookmarks-empty

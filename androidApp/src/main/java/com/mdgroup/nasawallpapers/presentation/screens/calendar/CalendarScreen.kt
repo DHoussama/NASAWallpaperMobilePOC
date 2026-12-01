@@ -18,6 +18,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import com.mdgroup.nasawallpapers.R
 import com.mdgroup.nasawallpapers.presentation.screens.wallpapers.WallpaperDetailsView
 import com.mdgroup.nasawallpapers.presentation.viewmodels.WallpaperViewModel
@@ -27,6 +30,7 @@ import org.koin.androidx.compose.viewModel
 import org.koin.core.parameter.parametersOf
 import java.time.LocalDate
 
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 fun CalendarScreen() {
 
@@ -58,7 +62,10 @@ fun CalendarScreen() {
             horizontalArrangement = Arrangement.End,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            IconButton(onClick = { viewModel.random() }) {
+            IconButton(
+                onClick = { viewModel.random() },
+                modifier = Modifier.semantics { testTagsAsResourceId = true }.testTag("calendar-random")
+            ) {
                 Icon(
                     painterResource(id = R.drawable.ic_questionmark),
                     contentDescription = stringResource(id = R.string.back_content_description),

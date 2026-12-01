@@ -38,6 +38,8 @@ struct CalendarScreen: View {
                         Image(systemName: "questionmark")
                     }
                 )
+                .accessibilityLabel("Random wallpaper")
+                .accessibilityIdentifier("calendar-random")
                 DatePicker(
                     "",
                     selection: $date,

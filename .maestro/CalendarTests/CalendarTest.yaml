@@ -1,0 +1,16 @@
+appId: com.mdgroup.nasawallpapers
+name: "Shared - Calendar and random wallpaper"
+tags: [smoke, calendar]
+---
+- runFlow: ../CommonFlows/LaunchClean.yaml
+- tapOn: Calendar
+- assertVisible:
+    id: wallpaper-title
+- assertVisible:
+    id: wallpaper-date
+- tapOn:
+    id: calendar-random
+- assertVisible: "Emerald Orbit|Violet World|Blue Horizon|Amber Planet"
+- assertVisible:
+    id: bookmark-add
+- takeScreenshot: calendar

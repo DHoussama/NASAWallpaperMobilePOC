@@ -12,6 +12,14 @@ struct WallpaperDetailsView: View {
     
     let item: WallpaperIdentifiable
     let onClickBookmark: () -> ()
+
+    private var localImage: UIImage? {
+        if let path = item.uri, let image = UIImage(contentsOfFile: path) { return image }
+        if let value = item.url, let url = URL(string: value), url.isFileURL {
+            return UIImage(contentsOfFile: url.path)
+        }
+        return nil
+    }
     
     @State
     private var isShowShareSheet = false
@@ -19,7 +27,7 @@ struct WallpaperDetailsView: View {
     var body: some View {
         ScrollView {
             VStack {
-                if let path = item.uri, let image = UIImage(contentsOfFile: path) {
+                if let image = localImage {
                     Image(uiImage: image)
                         .resizable()
                         .frame(height: 460)
@@ -39,17 +47,21 @@ struct WallpaperDetailsView: View {
                 
                 VStack(alignment: .leading) {
                     Text(item.title)
+                        .accessibilityIdentifier("wallpaper-title")
                         .font(.system(size: 20))
                         .padding(.top, 16)
                         .padding(.horizontal, 16)
                     
                     Text(item.date)
+                        .accessibilityIdentifier("wallpaper-date")
                         .padding(.horizontal, 16)
                     
                     HStack {
                         Button(action: onClickBookmark, label: {
                             Image(systemName: item.uri == nil ? "bookmark" : "bookmark.fill")
                         })
+                        .accessibilityLabel(item.uri == nil ? "Save bookmark" : "Remove bookmark")
+                        .accessibilityIdentifier(item.uri == nil ? "bookmark-add" : "bookmark-remove")
                         
                         if #available(iOS 16.0, *) {
                             if let path = item.uri, let uiImage = UIImage(contentsOfFile: path) {
