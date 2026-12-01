@@ -23,6 +23,7 @@ android {
     buildFeatures {
         compose = true
     }
+    sourceSets.getByName("main").assets.srcDir("../shared/mock-wallpapers")
     composeOptions {
         kotlinCompilerExtensionVersion = "1.4.0"
     }

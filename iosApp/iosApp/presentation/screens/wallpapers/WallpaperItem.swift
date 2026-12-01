@@ -12,13 +12,24 @@ import shared
 struct WallpaperItem: View {
     
     var item: WallpaperIdentifiable
+
+    private var localImage: UIImage? {
+        if let path = item.uri, let image = UIImage(contentsOfFile: path) { return image }
+        if let value = item.url, let url = URL(string: value), url.isFileURL {
+            return UIImage(contentsOfFile: url.path)
+        }
+        return nil
+    }
     
     var body: some View {
         ZStack(alignment: .top) {
-                if let path = item.uri, let image = UIImage(contentsOfFile: path) {
+                if let image = localImage {
                     Image(uiImage: image)
                         .resizable()
                         .clipShape(RoundedRectangle(cornerRadius: 8))
+                    Text(item.date)
+                        .foregroundColor(.white)
+                        .padding(16)
                 } else {
                     if let url = item.url {
                         AsyncImage(

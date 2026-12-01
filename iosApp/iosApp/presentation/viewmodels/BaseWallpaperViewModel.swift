@@ -74,6 +74,18 @@ class BaseWallpaperViewModel: BaseViewModel {
     
     private func download(url: String, completion: @escaping (Error?, URL?) -> Void) {
         guard let url = URL(string: url) else { return }
+
+        if url.isFileURL {
+            do {
+                let directory = try FileManager.default.url(for: .documentDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
+                let destination = directory.appendingPathComponent(UUID().uuidString + ".png")
+                try FileManager.default.copyItem(at: url, to: destination)
+                completion(nil, destination)
+            } catch {
+                completion(error, nil)
+            }
+            return
+        }
         
         let task = URLSession.shared.downloadTask(with: url) { (tempLocalUrl, response, error) in
             if let tempLocalUrl = tempLocalUrl, error == nil {
