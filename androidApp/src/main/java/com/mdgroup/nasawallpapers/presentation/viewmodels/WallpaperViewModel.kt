@@ -54,16 +54,16 @@ class WallpaperViewModel(private val date: String?, private val resources: Resou
         wallpaper?.let {
             wallpaper.uri?.let {
                 interactor.delete(wallpaper.dateModel())
+                state = state.copy(wallpaper = wallpaper.copy(uri = null))
             } ?: run {
                 showLoading()
 
                 onBackgroundScope {
                     val uri = FileUtils.saveFileUsingMediaStore(context, it.hdurl, it.title)
 
-                    wallpaper.uri = uri.toString()
-                    interactor.save(wallpaper)
-
-                    state = state.copy(isLoading = false, wallpaper = wallpaper)
+                    val savedWallpaper = wallpaper.copy(uri = uri?.toString())
+                    if (uri != null) interactor.save(savedWallpaper)
+                    state = state.copy(isLoading = false, wallpaper = savedWallpaper)
                 }
             }
         }
@@ -167,7 +167,6 @@ class WallpaperViewModel(private val date: String?, private val resources: Resou
     }
 
     private fun makeLocalDateFromString(date: String): LocalDate {
-        val data = date.split("-")
-        return LocalDate.of(data[0].toInt(), data[1].toInt() + 1, data[2].toInt())
+        return LocalDate.parse(date)
     }
 }
