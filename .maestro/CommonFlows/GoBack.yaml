@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+---
+# Contract: a pushed screen is open, with no keyboard or modal intercepting Back.
+# Required: APP_ID; on iOS, IOS_BACK_ID identifies the app's back control.
+# The caller must assert the expected destination after this action.
+- runFlow:
+    when:
+      platform: Android
+    file: android/GoBack.yaml
+- runFlow:
+    when:
+      platform: iOS
+    file: ios/GoBack.yaml

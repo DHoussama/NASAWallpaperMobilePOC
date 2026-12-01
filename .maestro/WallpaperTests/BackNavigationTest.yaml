@@ -1,0 +1,25 @@
+appId: com.mdgroup.nasawallpapers
+name: "Shared - Wallpaper back navigation"
+tags: [smoke, wallpapers, navigation]
+---
+- runFlow: ../CommonFlows/LaunchClean.yaml
+- runFlow: ../CommonFlows/OpenFirstWallpaper.yaml
+- runFlow:
+    file: ../CommonFlows/GoBack.yaml
+    env:
+      APP_ID: com.mdgroup.nasawallpapers
+      IOS_BACK_ID: BackButton
+- extendedWaitUntil:
+    visible:
+      id: ${'wallpaper-card-' + output.wallpaperDate}
+    timeout: 15000
+- assertNotVisible:
+    id: wallpaper-title
+- takeScreenshot: back-to-wallpaper-feed
+# Ensure the returned screen is interactive, not just visible behind a detail.
+- tapOn:
+    id: ${'wallpaper-card-' + output.wallpaperDate}
+- assertVisible:
+    id: wallpaper-title
+- assertVisible:
+    id: wallpaper-date

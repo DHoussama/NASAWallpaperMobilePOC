@@ -1,0 +1,8 @@
+appId: ${APP_ID}
+---
+# No universal iOS system Back exists: the consuming app supplies its selector.
+# Fail if it is missing; do not silently substitute a swipe or app relaunch.
+- assertVisible:
+    id: ${IOS_BACK_ID}
+- tapOn:
+    id: ${IOS_BACK_ID}

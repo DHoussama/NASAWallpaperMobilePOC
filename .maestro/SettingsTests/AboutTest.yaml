@@ -11,3 +11,11 @@ tags: [smoke, settings]
     direction: DOWN
     timeout: 15000
 - takeScreenshot: about
+- runFlow:
+    file: ../CommonFlows/GoBack.yaml
+    env:
+      APP_ID: com.mdgroup.nasawallpapers
+      IOS_BACK_ID: BackButton
+- assertVisible: "About( app)?"
+- assertNotVisible: Licenses
+- takeScreenshot: back-to-settings

@@ -1,0 +1,4 @@
+appId: ${APP_ID}
+---
+# Exercise Android system Back, not the toolbar's up button.
+- back
