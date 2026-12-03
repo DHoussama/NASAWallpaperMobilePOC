@@ -1,18 +1,66 @@
-name: Build and upload to Maestro Cloud (Native iOS)
+name: iOS - Maestro Cloud
 
 on:
+  workflow_dispatch:
   push:
     branches: [ main ]
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: maestro-ios-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
-    runs-on: macOS-latest
+    if: github.repository == 'DHoussama/NASAWallpaperMobilePOC' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: macos-15
+    timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v2
-      - run: xcodebuild build -scheme 'iosApp' -configuration Debug -project 'iosApp/iosApp.xcodeproj' -destination 'generic/platform=iOS Simulator' CONFIGURATION_BUILD_DIR=$PWD/build
-      - uses: mobile-dev-inc/action-maestro-cloud@v1
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: temurin
+      - name: Check Cloud configuration
+        env:
+          API_KEY: ${{ secrets.MAESTRO_CLOUD_API_KEY }}
+          PROJECT_ID: ${{ vars.MAESTRO_PROJECT_ID }}
+        run: |
+          test -n "$API_KEY" || { echo 'Missing MAESTRO_CLOUD_API_KEY secret'; exit 1; }
+          test -n "$PROJECT_ID" || { echo 'Missing MAESTRO_PROJECT_ID variable'; exit 1; }
+      - name: Build simulator app
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -scheme iosApp -configuration Debug \
+            -project iosApp/iosApp.xcodeproj \
+            -destination 'generic/platform=iOS Simulator' \
+            ARCHS=x86_64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO \
+            CONFIGURATION_BUILD_DIR="$PWD/build/ios-cloud" \
+            | tee ios-build.log
+          ditto -c -k --sequesterRsrc --keepParent build/ios-cloud/iosApp.app build/ios-cloud/iosApp.zip
+      - name: Preserve build and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-simulator-build
+          path: |
+            build/ios-cloud/iosApp.zip
+            ios-build.log
+          if-no-files-found: warn
+      - name: Run shared suite on Maestro Cloud
+        uses: mobile-dev-inc/action-maestro-cloud@a4da2781b4ee086d5a632053a75288623e4b3df1 # v2.0.2
         with:
           api-key: ${{ secrets.MAESTRO_CLOUD_API_KEY }}
-          app-file: build/MyApp.app
+          project-id: ${{ vars.MAESTRO_PROJECT_ID }}
+          app-file: build/ios-cloud/iosApp.zip
+          workspace: .maestro
+          branch: ios-${{ github.head_ref || github.ref_name }}
+          async: false
+          timeout: 30
+          device-locale: en_US
+          name: ios-${{ github.run_id }}-${{ github.run_attempt }}

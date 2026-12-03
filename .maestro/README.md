@@ -58,4 +58,18 @@ maestro check-syntax .maestro/*Tests/*.yaml .maestro/CommonFlows/*.yaml .maestro
 Results are local regression evidence, not reliability/performance benchmarks.
 Native date dialogs, OS sharing, wallpaper assignment and external links are
 not covered. Calendar random checks valid content, not a changed date; feed
-scroll does not verify pagination boundaries. CI/cloud workflows remain legacy.
+scroll does not verify pagination boundaries.
+
+## Maestro Cloud
+
+GitHub Actions build Android/iOS and upload the same `.maestro` suite on pushes
+to `main`, same-repository PRs, or manual dispatch. Jobs wait for Cloud results;
+fork PRs are excluded because credentials are unavailable.
+
+- Secret: `MAESTRO_CLOUD_API_KEY`; variable: `MAESTRO_PROJECT_ID`.
+- Android uploads the debug APK; iOS uploads a zipped x86_64 simulator app.
+- Build artifacts/logs stay in GitHub Actions; execution details are in Maestro
+	Cloud and the action logs. Platform-prefixed branches keep uploads separate.
+- A Maestro Cloud plan is required. Cloud success is not claimed until verified.
+
+Azure integration is deferred.
