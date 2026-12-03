@@ -4,12 +4,12 @@ Requires apps already built/installed and both devices booted. Test launches res
 application data: use disposable emulator/simulator installs only.
 """
 import argparse
+from datetime import datetime, timezone
 import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
-from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -24,7 +24,7 @@ def main():
         parser.error("--repeat must be positive")
     cli = shutil.which("maestro") or str(Path.home() / ".maestro/bin/maestro")
     env = dict(os.environ, MAESTRO_CLI_NO_ANALYTICS="true", MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED="true")
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     failed = False
     for platform, device in (("android", args.android), ("ios", args.ios)):
         for iteration in range(1, args.repeat + 1):

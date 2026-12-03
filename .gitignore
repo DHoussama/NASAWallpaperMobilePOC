@@ -10,3 +10,10 @@ local.properties
 xcuserdata
 artifacts/
 .maestro/.cache/
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+tfplan
+crash.log
