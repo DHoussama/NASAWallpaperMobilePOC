@@ -67,9 +67,10 @@ to `main`, same-repository PRs, or manual dispatch. Jobs wait for Cloud results;
 fork PRs are excluded because credentials are unavailable.
 
 - Secret: `MAESTRO_CLOUD_API_KEY`; variable: `MAESTRO_PROJECT_ID`.
-- Android uploads the debug APK; iOS uploads a zipped x86_64 simulator app.
-- Build artifacts/logs stay in GitHub Actions; execution details are in Maestro
-	Cloud and the action logs. Platform-prefixed branches keep uploads separate.
+- Android uploads the debug APK; iOS uploads the x86_64 simulator app bundle.
+- Each job only prepares/builds the app and runs the official Maestro task.
+	Results are in Maestro Cloud and action logs; no separate artifacts are uploaded.
+	Platform-prefixed branches keep uploads separate.
 - A Maestro Cloud plan is required. Cloud success is not claimed until verified.
 
 Azure integration is deferred.
