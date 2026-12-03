@@ -2,10 +2,6 @@ name: Android - Maestro Cloud
 
 on:
   workflow_dispatch:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
 
 permissions:
   contents: read
@@ -16,7 +12,7 @@ concurrency:
 
 jobs:
   maestro-cloud:
-    if: github.repository == 'DHoussama/NASAWallpaperMobilePOC' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    if: github.repository == 'DHoussama/NASAWallpaperMobilePOC'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

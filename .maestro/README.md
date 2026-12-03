@@ -62,9 +62,9 @@ scroll does not verify pagination boundaries.
 
 ## Maestro Cloud
 
-GitHub Actions build Android/iOS and upload the same `.maestro` suite on pushes
-to `main`, same-repository PRs, or manual dispatch. Jobs wait for Cloud results;
-fork PRs are excluded because credentials are unavailable.
+GitHub Actions build Android/iOS and upload the same `.maestro` suite via manual
+dispatch only (Actions → select workflow → Run workflow). Pushes and PRs do not
+trigger runs. Jobs wait for Cloud results.
 
 - Secret: `MAESTRO_CLOUD_API_KEY`; variable: `MAESTRO_PROJECT_ID`.
 - Android uploads the debug APK; iOS uploads the x86_64 simulator app bundle.
