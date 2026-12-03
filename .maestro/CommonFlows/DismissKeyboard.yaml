@@ -1,0 +1,21 @@
+appId: ${APP_ID}
+---
+# Experimental. Precondition: the software keyboard is open.
+# Native delegates to Maestro; tap uses an app-owned, non-destructive control.
+- assertTrue: ${typeof KEYBOARD_DISMISS_MODE !== 'undefined' && (KEYBOARD_DISMISS_MODE === 'native' || KEYBOARD_DISMISS_MODE === 'tap')}
+- runFlow:
+    when:
+      true: ${KEYBOARD_DISMISS_MODE === 'native'}
+    commands:
+      - hideKeyboard
+- runFlow:
+    when:
+      true: ${KEYBOARD_DISMISS_MODE === 'tap'}
+    commands:
+      - assertTrue: ${typeof KEYBOARD_DISMISS_TARGET_ID !== 'undefined' && KEYBOARD_DISMISS_TARGET_ID.length > 0}
+      - assertVisible:
+          id: ${KEYBOARD_DISMISS_TARGET_ID}
+      - tapOn:
+          id: ${KEYBOARD_DISMISS_TARGET_ID}
+# Caller must verify its next interaction and app state. A visible background
+# control alone does not prove the keyboard is hidden on every OS/CLI version.

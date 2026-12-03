@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+name: "Manual adapter acceptance - keyboard"
+---
+# Run only against a consuming app with these selectors configured.
+- launchApp
+- tapOn:
+    id: ${TEXT_FIELD_ID}
+- inputText: adapter keyboard check
+- runFlow:
+    file: ../CommonFlows/DismissKeyboard.yaml
+# Use a control known to be obstructed by the keyboard. An ordinary visible
+# element is not sufficient evidence that the keyboard was dismissed.
+- tapOn:
+    id: ${AFTER_KEYBOARD_ACTION_ID}
+- assertVisible:
+    id: ${AFTER_KEYBOARD_RESULT_ID}
