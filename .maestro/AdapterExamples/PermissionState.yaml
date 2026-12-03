@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+name: "Manual adapter acceptance - permission state"
+---
+# Requires a fixture/consuming app that declares and reports this permission.
+# Launch first: launchApp grants permissions by default and would overwrite setup.
+- launchApp
+- runFlow: ../CommonFlows/SetPermission.yaml
+- tapOn:
+    id: ${PERMISSION_FEATURE_ID}
+- assertVisible:
+    id: ${PERMISSION_EXPECTED_STATE_ID}

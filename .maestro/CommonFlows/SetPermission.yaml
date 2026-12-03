@@ -1,0 +1,38 @@
+appId: ${APP_ID}
+---
+# Experimental setup helper, NOT a test of a permission prompt.
+# Deliberately narrow portable allowlist; no implicit grant-all or reset.
+- assertTrue: ${typeof PERMISSION !== 'undefined' && ['camera', 'microphone', 'location', 'notifications'].indexOf(PERMISSION) !== -1}
+- assertTrue: ${typeof PERMISSION_STATE !== 'undefined' && ['allow', 'deny'].indexOf(PERMISSION_STATE) !== -1}
+- runFlow:
+    when:
+      true: ${PERMISSION === 'camera'}
+    commands:
+      - setPermissions:
+          appId: ${APP_ID}
+          permissions:
+            camera: ${PERMISSION_STATE}
+- runFlow:
+    when:
+      true: ${PERMISSION === 'microphone'}
+    commands:
+      - setPermissions:
+          appId: ${APP_ID}
+          permissions:
+            microphone: ${PERMISSION_STATE}
+- runFlow:
+    when:
+      true: ${PERMISSION === 'location'}
+    commands:
+      - setPermissions:
+          appId: ${APP_ID}
+          permissions:
+            location: ${PERMISSION_STATE}
+- runFlow:
+    when:
+      true: ${PERMISSION === 'notifications'}
+    commands:
+      - setPermissions:
+          appId: ${APP_ID}
+          permissions:
+            notifications: ${PERMISSION_STATE}

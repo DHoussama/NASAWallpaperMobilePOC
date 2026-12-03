@@ -1,0 +1,24 @@
+appId: ${APP_ID}
+---
+# Experimental. Caller triggers exactly one expected native dialog first.
+# Selectors are explicit per app, locale and OS version; no generic Allow regex.
+- assertTrue: ${typeof PERMISSION_PROMPT_TEXT !== 'undefined' && PERMISSION_PROMPT_TEXT.length > 0}
+- assertTrue: ${typeof PERMISSION_RESULT_ID !== 'undefined' && PERMISSION_RESULT_ID.length > 0}
+- extendedWaitUntil:
+    visible:
+      text: ${PERMISSION_PROMPT_TEXT}
+    timeout: 10000
+- runFlow:
+    when:
+      platform: Android
+    file: android/RespondToPermissionPrompt.yaml
+- runFlow:
+    when:
+      platform: iOS
+    file: ios/RespondToPermissionPrompt.yaml
+- extendedWaitUntil:
+    notVisible:
+      text: ${PERMISSION_PROMPT_TEXT}
+    timeout: 10000
+- assertVisible:
+    id: ${PERMISSION_RESULT_ID}

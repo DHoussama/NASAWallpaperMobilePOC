@@ -1,0 +1,7 @@
+appId: ${APP_ID}
+---
+- assertTrue: ${typeof IOS_PERMISSION_BUTTON_TEXT !== 'undefined' && IOS_PERMISSION_BUTTON_TEXT.length > 0}
+- assertVisible:
+    text: ${IOS_PERMISSION_BUTTON_TEXT}
+- tapOn:
+    text: ${IOS_PERMISSION_BUTTON_TEXT}

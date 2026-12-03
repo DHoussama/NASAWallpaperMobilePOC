@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: "Manual adapter acceptance - permission prompt"
+---
+# Disposable installs only. unset is explicit here, NOT in SetPermission.
+# This example exercises camera only. Supply OS/locale-specific prompt selectors.
+- launchApp:
+    clearState: true
+    permissions:
+      camera: unset
+- tapOn:
+    id: ${CAMERA_REQUEST_ID}
+- runFlow: ../CommonFlows/RespondToPermissionPrompt.yaml
+# PERMISSION_RESULT_ID must distinguish the chosen allow/deny outcome.

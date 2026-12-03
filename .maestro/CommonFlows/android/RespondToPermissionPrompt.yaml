@@ -1,0 +1,7 @@
+appId: ${APP_ID}
+---
+- assertTrue: ${typeof ANDROID_PERMISSION_BUTTON_ID !== 'undefined' && ANDROID_PERMISSION_BUTTON_ID.length > 0}
+- assertVisible:
+    id: ${ANDROID_PERMISSION_BUTTON_ID}
+- tapOn:
+    id: ${ANDROID_PERMISSION_BUTTON_ID}
